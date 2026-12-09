@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Web ứng dụng AI phân tích video võ thuật (đòn đánh, thống kê, cách khống chế) sử dụng LangChain/LangGraph và Google Gemini",
   "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

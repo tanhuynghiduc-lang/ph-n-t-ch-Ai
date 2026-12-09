@@ -1,13 +1,17 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin', 'vietnamese'] });
-
 export const metadata: Metadata = {
-  title: 'Võ Thuật AI Analytics — Phân Tích Video Đòn Đánh & Chiến Thuật Khống Chế',
+  title: 'Taekwondo AI Analytics — Phân Tích Đòn Đánh Taekwondo Bằng AI',
   description:
-    'Hệ thống AI phân tích video võ thuật chuyên sâu: bóc tách đòn đánh theo mốc thời gian, thống kê hiệu suất thi đấu và đề xuất chiến thuật khống chế bằng LangGraph & Google Gemini.',
+    'Tải video Taekwondo lên để AI tự động nhận diện và bóc tách từng đòn đánh theo mốc thời gian (chế độ Phân tích nhanh & Phân tích sâu).',
+  openGraph: {
+    title: 'Taekwondo AI Analytics — Phân Tích Đòn Đánh Taekwondo Bằng AI',
+    description:
+      'Ứng dụng AI nhận diện đòn đánh Taekwondo theo mốc thời gian với chế độ Phân tích nhanh & Phân tích sâu.',
+    type: 'website',
+    locale: 'vi_VN',
+  },
 };
 
 export default function RootLayout({
@@ -17,7 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi" className="dark">
-      <body className={`${inter.className} min-h-screen bg-arena-bg text-slate-100 antialiased`}>
+      <body className="min-h-screen bg-arena-bg font-sans text-slate-100 antialiased">
         {children}
       </body>
     </html>

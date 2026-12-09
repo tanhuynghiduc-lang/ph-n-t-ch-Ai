@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: taekwondo-ai-analytics
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 20.18.1
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_FAST_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_DEEP_MODEL
+        value: gemini-2.5-pro
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
