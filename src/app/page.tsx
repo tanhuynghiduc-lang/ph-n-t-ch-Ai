@@ -23,7 +23,6 @@ export default function HomePage() {
   const [analysisMode, setAnalysisMode] = useState<AnalysisMode>('fast');
 
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [analyzeStage, setAnalyzeStage] = useState('');
   const [error, setError] = useState('');
   const [result, setResult] = useState<AnalyzeApiResponse | null>(null);
   const [currentTime, setCurrentTime] = useState(0);
@@ -57,18 +56,6 @@ export default function HomePage() {
 
     setError('');
     setIsAnalyzing(true);
-    setAnalyzeStage('Đang tải video Taekwondo lên Gemini File API...');
-
-    const timer1 = setTimeout(() => {
-      setAnalyzeStage(
-        analysisMode === 'deep'
-          ? 'Gemini đang phân tích sâu từng đòn đánh Taekwondo...'
-          : 'Gemini đang phân tích nhanh từng đòn đánh Taekwondo...',
-      );
-    }, 5500);
-    const timer2 = setTimeout(() => {
-      setAnalyzeStage('Đang chuẩn hóa danh sách đòn đánh & mốc thời gian...');
-    }, 15000);
 
     try {
       const formData = new FormData();
@@ -93,10 +80,7 @@ export default function HomePage() {
         err instanceof Error ? err.message : 'Lỗi không xác định khi phân tích.',
       );
     } finally {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
       setIsAnalyzing(false);
-      setAnalyzeStage('');
     }
   };
 
@@ -221,7 +205,6 @@ export default function HomePage() {
               analysisMode={analysisMode}
               onAnalysisModeChange={setAnalysisMode}
               isAnalyzing={isAnalyzing}
-              analyzeStage={analyzeStage}
               onAnalyze={handleAnalyze}
               onLoadTaekwondoDemo={() => {
                 setError('');

@@ -23,7 +23,6 @@ interface VideoUploadPanelProps {
   analysisMode: AnalysisMode;
   onAnalysisModeChange: (mode: AnalysisMode) => void;
   isAnalyzing: boolean;
-  analyzeStage: string;
   onAnalyze: () => void;
   onLoadTaekwondoDemo: () => void;
   onTimeUpdate?: (seconds: number) => void;
@@ -39,7 +38,6 @@ export function VideoUploadPanel({
   analysisMode,
   onAnalysisModeChange,
   isAnalyzing,
-  analyzeStage,
   onAnalyze,
   onLoadTaekwondoDemo,
   onTimeUpdate,
@@ -244,10 +242,7 @@ export function VideoUploadPanel({
         {isAnalyzing ? (
           <>
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-            {analyzeStage ||
-              (analysisMode === 'deep'
-                ? 'Đang phân tích sâu đòn đánh Taekwondo...'
-                : 'Đang phân tích nhanh đòn đánh Taekwondo...')}
+            Đang phân tích Video
           </>
         ) : (
           <>
