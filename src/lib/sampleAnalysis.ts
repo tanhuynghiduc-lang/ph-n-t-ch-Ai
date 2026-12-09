@@ -1,0 +1,207 @@
+import type { AnalyzeApiResponse } from '@/types/analysis';
+
+export const SAMPLE_TAEKWONDO_RESPONSE: AnalyzeApiResponse = {
+  modelUsed: 'gemini-3.5-flash (Dữ liệu minh họa Taekwondo)',
+  analyzedAt: new Date().toISOString(),
+  rawObservation:
+    'Video mẫu mô phỏng trận đối kháng Taekwondo 45 giây giữa Võ sĩ A (Giáp Đỏ) và Võ sĩ B (Giáp Xanh).',
+  analysis: {
+    overview: {
+      martialArtDetected: 'Taekwondo',
+      sessionType: 'Đối kháng Taekwondo (Kyorugi)',
+      estimatedDurationSeconds: 45,
+      intensityLevel: 'Cao',
+      summary:
+        'Võ sĩ A (Giáp Đỏ) kiểm soát nhịp độ bằng chân trước nhử Cut Kick và tung Dollyo Chagi (đá vòng cầu) liên hoàn vào giáp thân. Võ sĩ B (Giáp Xanh) phản công tốt bằng Dwi Chagi (đá tống sau) nhưng thường bị hở mặt khi vào cự ly gần sau khi thu chân đá.',
+    },
+    fighters: [
+      {
+        id: 'fighter-a',
+        name: 'Võ sĩ A (Giáp Đỏ)',
+        stance: 'Chân trái trước (Tư thế đối kháng mở)',
+        styleSummary:
+          'Chủ động ép sân bằng Cut Kick chân trước, mở góc tung Dollyo Chagi và Naeryo Chagi uy lực.',
+        totalStrikes: 24,
+        landedStrikes: 15,
+        accuracyPercent: 63,
+        dominantHandOrLeg: 'Chân phải (Dollyo Chagi & Naeryo Chagi)',
+        attributes: {
+          speed: 86,
+          power: 84,
+          defense: 75,
+          variety: 82,
+          footwork: 85,
+          ringControl: 84,
+        },
+      },
+      {
+        id: 'fighter-b',
+        name: 'Võ sĩ B (Giáp Xanh)',
+        stance: 'Chân phải trước',
+        styleSummary:
+          'Thiên về phản đòn tầm trung bằng Yeop Chagi và Dwi Chagi, nhưng di chuyển ngang còn chậm khi bị dồn góc.',
+        totalStrikes: 19,
+        landedStrikes: 9,
+        accuracyPercent: 47,
+        dominantHandOrLeg: 'Chân trái (Dwi Chagi & Yeop Chagi)',
+        attributes: {
+          speed: 82,
+          power: 78,
+          defense: 68,
+          variety: 74,
+          footwork: 72,
+          ringControl: 66,
+        },
+      },
+    ],
+    techniques: [
+      {
+        id: 'tk1',
+        timestamp: '00:04',
+        timestampSeconds: 4,
+        fighter: 'Võ sĩ A (Giáp Đỏ)',
+        techniqueName: 'Cut Kick / Yeop Chagi (Đạp ngang chân trước thăm dò)',
+        category: 'Đòn chân',
+        targetZone: 'Thân',
+        outcome: 'Trúng đích',
+        powerScore: 7,
+        technicalNote: 'Nâng gối cao che thân tốt, kiểm soát cự ly không cho đối thủ áp sát.',
+      },
+      {
+        id: 'tk2',
+        timestamp: '00:10',
+        timestampSeconds: 10,
+        fighter: 'Võ sĩ A (Giáp Đỏ)',
+        techniqueName: 'Dollyo Chagi (Đá vòng cầu tầm trung vào giáp)',
+        category: 'Đòn chân',
+        targetZone: 'Thân',
+        outcome: 'Trúng đích',
+        powerScore: 8,
+        technicalNote: 'Xoay trụ 180°, phát lực nhanh bằng mu bàn chân vào vùng sườn.',
+      },
+      {
+        id: 'tk3',
+        timestamp: '00:16',
+        timestampSeconds: 16,
+        fighter: 'Võ sĩ B (Giáp Xanh)',
+        techniqueName: 'Dwi Chagi (Đá tống sau phản công)',
+        category: 'Đòn chân',
+        targetZone: 'Thân',
+        outcome: 'Phản công',
+        powerScore: 9,
+        technicalNote: 'Bắt đúng nhịp lao vào của đối thủ, xoay lưng tống gót rất uy lực.',
+      },
+      {
+        id: 'tk4',
+        timestamp: '00:23',
+        timestampSeconds: 23,
+        fighter: 'Võ sĩ B (Giáp Xanh)',
+        techniqueName: 'Naeryo Chagi (Đá bổ từ trên xuống)',
+        category: 'Đòn chân',
+        targetZone: 'Đầu',
+        outcome: 'Trượt',
+        powerScore: 7,
+        technicalNote: 'Đưa chân cao qua vai nhưng thu chân về chậm, mất thăng bằng nhẹ khi tiếp đất.',
+      },
+      {
+        id: 'tk5',
+        timestamp: '00:30',
+        timestampSeconds: 30,
+        fighter: 'Võ sĩ A (Giáp Đỏ)',
+        techniqueName: 'Momtong Jireugi (Đấm thẳng trung đẳng vào giáp)',
+        category: 'Đòn tay',
+        targetZone: 'Thân',
+        outcome: 'Trúng đích',
+        powerScore: 7,
+        technicalNote: 'Áp sát ngay khi đối thủ tiếp đất sau đòn bổ, ra đòn đấm gọn ghi điểm giáp.',
+      },
+      {
+        id: 'tk6',
+        timestamp: '00:38',
+        timestampSeconds: 38,
+        fighter: 'Võ sĩ A (Giáp Đỏ)',
+        techniqueName: 'Narae Chagi (Đá vòng cầu kép trên không)',
+        category: 'Đòn chân',
+        targetZone: 'Đầu',
+        outcome: 'Trúng đích',
+        powerScore: 9,
+        technicalNote: 'Nhử chân trước thấp rồi bật chuyển sang chân sau đá cao lên mũ bảo hộ.',
+      },
+    ],
+    statistics: {
+      totalEvents: 6,
+      overallAccuracyPercent: 72,
+      byCategory: [
+        { category: 'Đòn chân', fighterA: 18, fighterB: 15 },
+        { category: 'Đòn tay', fighterA: 4, fighterB: 2 },
+        { category: 'Phòng thủ/Di chuyển', fighterA: 2, fighterB: 2 },
+      ],
+      byZone: [
+        { zone: 'Thân', count: 16 },
+        { zone: 'Đầu', count: 7 },
+        { zone: 'Khác', count: 3 },
+      ],
+      timelinePace: [
+        { interval: '00:00-00:15', strikesAttempted: 12, strikesLanded: 8, intensity: 72 },
+        { interval: '00:15-00:30', strikesAttempted: 17, strikesLanded: 10, intensity: 88 },
+        { interval: '00:30-00:45', strikesAttempted: 14, strikesLanded: 6, intensity: 79 },
+      ],
+    },
+    vulnerabilities: [
+      {
+        id: 'v1',
+        targetFighter: 'Võ sĩ B (Giáp Xanh)',
+        weaknessTitle: 'Thu chân chậm và mất thăng bằng sau Naeryo Chagi',
+        observedAt: '00:23',
+        severity: 'Cao',
+        description:
+          'Sau khi đá bổ cao không trúng, Võ sĩ B rơi người về trước và không kịp khép tay bảo vệ giáp thân.',
+      },
+      {
+        id: 'v2',
+        targetFighter: 'Võ sĩ A (Giáp Đỏ)',
+        weaknessTitle: 'Lao thẳng trục khi nối tiếp sau Cut Kick',
+        observedAt: '00:16',
+        severity: 'Trung bình',
+        description:
+          'Khi tung Cut Kick chân trước xong thường bước thẳng vào trục trung tâm, tạo góc thuận lợi cho đòn Dwi Chagi của đối thủ.',
+      },
+    ],
+    counterStrategies: [
+      {
+        id: 'c1',
+        title: 'Né trượt & Phản đòn đấm thẳng (Momtong Jireugi) sau đá bổ',
+        countersTechnique: 'Naeryo Chagi (Đá bổ từ trên xuống)',
+        targetFighter: 'Võ sĩ B (Giáp Xanh)',
+        difficulty: 'Cơ bản',
+        executionSteps: [
+          'Lùi nhẹ nửa bước hoặc trượt sang ngang 30° để chân đối thủ rơi hụt trước mặt.',
+          'Ngay khoảnh khắc gót chân đối thủ chạm thảm, lao vào cự ly gần.',
+          'Tung Momtong Jireugi (đấm thẳng dứt khoát vào giáp ngực) rồi áp sát khóa nhịp.',
+        ],
+        distanceAndAngle: 'Từ cự ly dài rút ngắn ngay vào cự ly áp sát (Clinch) trong < 0.4 giây.',
+        riskWarning: 'Không cúi đầu xuống khi né vì dễ dính đòn gối hoặc gót chân rơi xuống.',
+        recommendedDrill:
+          'Tập đôi phản xạ 3 hiệp x 2 phút: B đá Naeryo Chagi, A lùi né nửa bước và vào đấm giáp ngay.',
+      },
+      {
+        id: 'c2',
+        title: 'Bước cắt góc 45° triệt tiêu Dwi Chagi (Đá tống sau)',
+        countersTechnique: 'Dwi Chagi phản công',
+        targetFighter: 'Võ sĩ B (Giáp Xanh)',
+        difficulty: 'Trung cấp',
+        executionSteps: [
+          'Khi thấy đối thủ bắt đầu xoay vai úp lưng chuẩn bị đá Dwi Chagi, dừng lao thẳng.',
+          'Bước xéo 45° về phía lưng của đối thủ.',
+          'Tung Dollyo Chagi tầm cao vào đầu ngay khi đối thủ vừa đá trượt.',
+        ],
+        distanceAndAngle: 'Giữ góc chếch 45° ngoài trục gót chân tống sau.',
+        riskWarning: 'Tránh đứng chết tại trục thẳng giữa thảm đấu.',
+        recommendedDrill:
+          'Luyện footwork bước xéo 45° kết hợp Dollyo Chagi ngay khi HLV ra tín hiệu xoay vai.',
+      },
+    ],
+  },
+};
+
+export const SAMPLE_DEMO_RESPONSE = SAMPLE_TAEKWONDO_RESPONSE;
