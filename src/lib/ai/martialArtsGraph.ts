@@ -321,8 +321,8 @@ ${state.rawObservation}`;
 
 Trả về DUY NHẤT một object JSON hợp lệ (không markdown dư thừa) tập trung vào các trường:
 {
-  "overview": { "martialArtDetected": "Taekwondo", "sessionType": string, "estimatedDurationSeconds": number, "intensityLevel": "Thấp"|"Trung bình"|"Cao"|"Rất cao", "summary": string },
-  "fighters": [{ "id": string, "name": string, "stance": string, "styleSummary": string, "totalStrikes": number, "landedStrikes": number, "accuracyPercent": number, "dominantHandOrLeg": string, "attributes": { "speed": number, "power": number, "defense": number, "variety": number, "footwork": number, "ringControl": number } }],
+  "overview": { "martialArtDetected": "Vovinam", "sessionType": string, "estimatedDurationSeconds": number, "intensityLevel": "Thấp"|"Trung bình"|"Cao"|"Rất cao", "summary": string },
+  "fighters": [{ "id": string, "side": "Bản thân"|"Đối thủ", "name": string, "stance": string, "styleSummary": string, "strengths": string[], "weaknesses": string[], "totalStrikes": number, "landedStrikes": number, "accuracyPercent": number, "dominantHandOrLeg": string }],
   "techniques": [{ "id": string, "timestamp": "MM:SS", "timestampSeconds": number, "fighter": string, "techniqueName": string, "category": "Đòn tay"|"Đòn chân"|"Đòn gối/chỏ"|"Vật/Khóa"|"Phòng thủ/Di chuyển", "targetZone": "Đầu"|"Thân"|"Chân"|"Khác", "outcome": "Trúng đích"|"Bị chắn"|"Trượt"|"Phản công"|"Khống chế", "powerScore": number, "technicalNote": string }]
 }`;
 

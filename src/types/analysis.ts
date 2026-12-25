@@ -33,21 +33,44 @@ export const TechniqueEventSchema = z.object({
 
 export const FighterProfileSchema = z.object({
   id: z.string(),
+  side: z
+    .enum(['Bản thân', 'Đối thủ'])
+    .optional()
+    .default('Bản thân')
+    .describe('Vai trò trong video: Bản thân hoặc Đối thủ'),
   name: z.string(),
-  stance: z.string().describe('Tư thế thủ: Orthodox / Southpaw / Linh hoạt'),
+  stance: z.string().describe('Tư thế tấn/thủ trong Vovinam (ví dụ: Trung bình tấn, Tấn đinh chân trái trước...)'),
   styleSummary: z.string(),
-  totalStrikes: z.number(),
-  landedStrikes: z.number(),
-  accuracyPercent: z.number(),
-  dominantHandOrLeg: z.string(),
-  attributes: z.object({
-    speed: z.number(),
-    power: z.number(),
-    defense: z.number(),
-    variety: z.number(),
-    footwork: z.number(),
-    ringControl: z.number(),
-  }),
+  strengths: z
+    .array(z.string())
+    .default([])
+    .describe('Các điểm mạnh kỹ thuật, tốc độ, nhịp độ quan sát được'),
+  weaknesses: z
+    .array(z.string())
+    .default([])
+    .describe('Các điểm yếu, sơ hở kỹ thuật cần khắc phục hoặc khai thác'),
+  totalStrikes: z.number().default(0),
+  landedStrikes: z.number().default(0),
+  accuracyPercent: z.number().default(0),
+  dominantHandOrLeg: z.string().default(''),
+  attributes: z
+    .object({
+      speed: z.number().default(70),
+      power: z.number().default(70),
+      defense: z.number().default(70),
+      variety: z.number().default(70),
+      footwork: z.number().default(70),
+      ringControl: z.number().default(70),
+    })
+    .optional()
+    .default({
+      speed: 70,
+      power: 70,
+      defense: 70,
+      variety: 70,
+      footwork: 70,
+      ringControl: 70,
+    }),
 });
 
 export const CategoryStatSchema = z.object({
@@ -87,8 +110,8 @@ export const CounterStrategySchema = z.object({
 export const MartialArtsAnalysisSchema = z.object({
   overview: z.object({
     martialArtDetected: z
-      .enum(['Taekwondo'])
-      .describe('Môn võ: Taekwondo'),
+      .enum(['Vovinam'])
+      .describe('Môn võ: Vovinam'),
     sessionType: z.string().describe('Đối kháng (Sparring/Thi đấu) hoặc Tập luyện/Đánh gió/Bao cát'),
     estimatedDurationSeconds: z.number(),
     intensityLevel: z.enum(['Thấp', 'Trung bình', 'Cao', 'Rất cao']),

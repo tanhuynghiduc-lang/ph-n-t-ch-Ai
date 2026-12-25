@@ -14,6 +14,19 @@ import {
 } from 'lucide-react';
 import type { AnalysisMode } from '@/types/analysis';
 
+const VOVINAM_COMMON_10 = [
+  '1. Đấm thẳng',
+  '2. Đấm múc',
+  '3. Đấm móc',
+  '4. Chém cạnh tay',
+  '5. Chỏ',
+  '6. Đá thẳng',
+  '7. Đá tạt',
+  '8. Đá cạnh',
+  '9. Đá lái',
+  '10. Đá vòng cầu / Kẹp cổ',
+];
+
 interface VideoUploadPanelProps {
   videoUrl: string | null;
   selectedFile: File | null;
@@ -24,7 +37,7 @@ interface VideoUploadPanelProps {
   onAnalysisModeChange: (mode: AnalysisMode) => void;
   isAnalyzing: boolean;
   onAnalyze: () => void;
-  onLoadTaekwondoDemo: () => void;
+  onLoadVovinamDemo: () => void;
   onTimeUpdate?: (seconds: number) => void;
   videoRef: React.RefObject<HTMLVideoElement>;
 }
@@ -39,7 +52,7 @@ export function VideoUploadPanel({
   onAnalysisModeChange,
   isAnalyzing,
   onAnalyze,
-  onLoadTaekwondoDemo,
+  onLoadVovinamDemo,
   onTimeUpdate,
   videoRef,
 }: VideoUploadPanelProps) {
@@ -64,7 +77,7 @@ export function VideoUploadPanel({
           </div>
           <div>
             <h2 className="text-base font-semibold text-white">
-              Video Taekwondo Đầu Vào
+              Video Vovinam Đầu Vào
             </h2>
             <p className="text-xs text-slate-400">
               Hỗ trợ MP4, MOV, WebM, MKV, AVI (tối đa 100MB)
@@ -79,11 +92,11 @@ export function VideoUploadPanel({
           </span>
           <button
             type="button"
-            onClick={onLoadTaekwondoDemo}
+            onClick={onLoadVovinamDemo}
             className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1.5 text-xs font-medium text-cyan-300 transition hover:bg-cyan-500/20"
           >
             <Play className="h-3.5 w-3.5" />
-            Xem mẫu Taekwondo
+            Xem mẫu Vovinam
           </button>
         </div>
       </div>
@@ -144,15 +157,15 @@ export function VideoUploadPanel({
             <Upload className="h-6 w-6" />
           </div>
           <p className="text-sm font-medium text-white">
-            Kéo thả video Taekwondo vào đây để tải lên
+            Kéo thả video Vovinam vào đây để tải lên
           </p>
           <p className="mt-1 text-xs text-slate-400">
-            AI bóc tách chi tiết từng đòn đánh Taekwondo theo mốc thời gian
+            AI nhận diện 10 đòn Vovinam phổ biến & phân tích điểm mạnh/yếu của Bản thân và Đối thủ
           </p>
         </div>
       )}
 
-      {/* Taekwondo Only Scope Badge */}
+      {/* Vovinam Scope & Top 10 Techniques */}
       <div className="rounded-xl border border-arena-border bg-arena-card/60 px-3.5 py-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300">
@@ -160,12 +173,22 @@ export function VideoUploadPanel({
             Bộ môn phân tích:
           </span>
           <span className="rounded-full border border-cyan-500/35 bg-cyan-500/15 px-2.5 py-0.5 text-xs font-semibold text-cyan-300">
-            Taekwondo
+            Vovinam - Việt Võ Đạo
           </span>
         </div>
-        <p className="mt-1 text-[11px] text-slate-400">
-          Chuyên biệt nhận diện các đòn đánh Taekwondo (Ap Chagi, Dollyo Chagi, Yeop Chagi, Dwi Chagi, Naeryo Chagi, Momtong Jireugi...).
+        <p className="mt-1.5 text-[11px] font-medium text-slate-300">
+          Trọng tâm 10 đòn đánh Vovinam phổ biến nhất:
         </p>
+        <div className="mt-1.5 flex flex-wrap gap-1.5">
+          {VOVINAM_COMMON_10.map((item) => (
+            <span
+              key={item}
+              className="rounded-md border border-arena-border bg-arena-bg/80 px-2 py-0.5 text-[10px] text-slate-300"
+            >
+              {item}
+            </span>
+          ))}
+        </div>
       </div>
 
       {/* Gemini Analysis Mode: Fast vs Deep */}
@@ -214,7 +237,7 @@ export function VideoUploadPanel({
               Phân tích sâu
             </span>
             <span className="mt-0.5 text-[11px] text-slate-400">
-              Nhận diện kỹ lưỡng từng đòn & tư thế
+              Soi kỹ 10 đòn & điểm mạnh/yếu 2 bên
             </span>
           </button>
         </div>
@@ -222,13 +245,13 @@ export function VideoUploadPanel({
 
       <div className="mt-3">
         <label className="mb-1 block text-xs font-medium text-slate-300">
-          Ghi chú trọng tâm phân tích (tùy chọn)
+          Ghi chú trọng tâm / nhận diện Bản thân (tùy chọn)
         </label>
         <input
           type="text"
           value={userFocus}
           onChange={(e) => onUserFocusChange(e.target.value)}
-          placeholder="Ví dụ: Tập trung phân tích các đòn đá vòng cầu và phản công của võ sĩ giáp đỏ..."
+          placeholder="Ví dụ: Bản thân là võ sĩ đai xanh đậm; tập trung soi đòn đá tạt và điểm yếu..."
           className="w-full rounded-xl border border-arena-border bg-arena-card px-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-arena-crimson focus:outline-none"
         />
       </div>
@@ -247,7 +270,7 @@ export function VideoUploadPanel({
         ) : (
           <>
             <Sparkles className="h-4 w-4" />
-            Phân Tích Đòn Đánh Taekwondo
+            Phân Tích Đòn Đánh & Điểm Mạnh/Yếu Vovinam
           </>
         )}
       </button>

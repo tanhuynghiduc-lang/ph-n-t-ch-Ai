@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Taekwondo AI Analytics — Phân Tích Đòn Đánh Taekwondo Bằng AI',
+  title: 'Vovinam AI Analytics — Phân Tích 10 Đòn Đánh & Điểm Mạnh/Yếu',
   description:
-    'Tải video Taekwondo lên để AI tự động nhận diện và bóc tách từng đòn đánh theo mốc thời gian (chế độ Phân tích nhanh & Phân tích sâu).',
+    'Tải video Vovinam lên để AI nhận diện 10 đòn đánh phổ biến nhất theo mốc thời gian và phân tích điểm mạnh, điểm yếu của cả Bản thân và Đối thủ.',
   openGraph: {
-    title: 'Taekwondo AI Analytics — Phân Tích Đòn Đánh Taekwondo Bằng AI',
+    title: 'Vovinam AI Analytics — Phân Tích 10 Đòn Đánh & Điểm Mạnh/Yếu',
     description:
-      'Ứng dụng AI nhận diện đòn đánh Taekwondo theo mốc thời gian với chế độ Phân tích nhanh & Phân tích sâu.',
+      'Ứng dụng AI chuyên biệt cho Vovinam: bóc tách 10 đòn đánh phổ biến nhất và phân tích điểm mạnh/điểm yếu của Bản thân và Đối thủ.',
     type: 'website',
     locale: 'vi_VN',
   },

@@ -6,13 +6,17 @@ import {
   FileText,
   Flame,
   ListChecks,
+  Scale,
   Swords,
 } from 'lucide-react';
 import type { AnalysisMode, AnalyzeApiResponse } from '@/types/analysis';
 import { analysisToMarkdown } from '@/lib/ai/reconcileStats';
-import { SAMPLE_TAEKWONDO_RESPONSE } from '@/lib/sampleAnalysis';
+import { SAMPLE_VOVINAM_RESPONSE } from '@/lib/sampleAnalysis';
 import { VideoUploadPanel } from '@/components/VideoUploadPanel';
 import { TechniquesTab } from '@/components/TechniquesTab';
+import { StrengthsWeaknessesPanel } from '@/components/StrengthsWeaknessesPanel';
+
+type ActiveTab = 'techniques' | 'strengths_weaknesses';
 
 export default function HomePage() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -25,6 +29,7 @@ export default function HomePage() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState<AnalyzeApiResponse | null>(null);
+  const [activeTab, setActiveTab] = useState<ActiveTab>('techniques');
   const [currentTime, setCurrentTime] = useState(0);
   const [selectedTechniqueId, setSelectedTechniqueId] = useState<string | null>(
     null,
@@ -74,6 +79,7 @@ export default function HomePage() {
       }
 
       setResult(data as AnalyzeApiResponse);
+      setActiveTab('techniques');
       setSelectedTechniqueId(null);
     } catch (err) {
       setError(
@@ -89,7 +95,7 @@ export default function HomePage() {
     const video = videoRef.current;
     if (!video || !videoUrl) {
       setError(
-        'Vui lòng tải video Taekwondo lên trước để phát tới mốc thời gian đã chọn.',
+        'Vui lòng tải video Vovinam lên trước để phát tới mốc thời gian đã chọn.',
       );
       return;
     }
@@ -123,7 +129,7 @@ export default function HomePage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `phan-tich-taekwondo-${Date.now()}.md`;
+    a.download = `phan-tich-vovinam-${Date.now()}.md`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -136,7 +142,7 @@ export default function HomePage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `phan-tich-taekwondo-${Date.now()}.json`;
+    a.download = `phan-tich-vovinam-${Date.now()}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -152,10 +158,10 @@ export default function HomePage() {
             </div>
             <div>
               <h1 className="text-lg font-bold tracking-tight text-white">
-                Taekwondo AI Analytics
+                Vovinam AI Analytics
               </h1>
               <p className="text-xs text-slate-400">
-                Phân Tích Đòn Đánh Taekwondo Theo Mốc Thời Gian
+                10 Đòn Đánh Phổ Biến & Phân Tích Điểm Mạnh / Điểm Yếu (Bản Thân & Đối Thủ)
               </p>
             </div>
           </div>
@@ -206,9 +212,10 @@ export default function HomePage() {
               onAnalysisModeChange={setAnalysisMode}
               isAnalyzing={isAnalyzing}
               onAnalyze={handleAnalyze}
-              onLoadTaekwondoDemo={() => {
+              onLoadVovinamDemo={() => {
                 setError('');
-                setResult(SAMPLE_TAEKWONDO_RESPONSE);
+                setResult(SAMPLE_VOVINAM_RESPONSE);
+                setActiveTab('techniques');
                 setSelectedTechniqueId(null);
               }}
               onTimeUpdate={setCurrentTime}
@@ -218,9 +225,9 @@ export default function HomePage() {
             {result && (
               <div className="rounded-2xl border border-arena-border bg-arena-surface/90 p-5">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-red-500/15 px-3 py-1 text-xs font-semibold text-red-300">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-300">
                     <Flame className="h-3.5 w-3.5" />
-                    Taekwondo
+                    Vovinam
                   </span>
                   <span className="text-xs text-slate-400">
                     {result.modelUsed}
@@ -237,7 +244,7 @@ export default function HomePage() {
             )}
           </div>
 
-          {/* Right Column: Taekwondo Techniques Only */}
+          {/* Right Column: Vovinam 10 Strikes + Strengths & Weaknesses */}
           <div className="lg:col-span-7">
             {!result ? (
               <div className="flex h-full min-h-[460px] flex-col items-center justify-center rounded-2xl border border-arena-border bg-arena-surface/60 p-8 text-center">
@@ -245,42 +252,94 @@ export default function HomePage() {
                   <Swords className="h-8 w-8" />
                 </div>
                 <h2 className="text-xl font-bold text-white">
-                  Sẵn sàng phân tích đòn đánh Taekwondo
+                  Sẵn sàng phân tích video Vovinam
                 </h2>
                 <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-400">
-                  Gửi video Taekwondo ở khung bên trái để AI tự động nhận diện
-                  và bóc tách từng đòn đá, đòn đấm theo mốc thời gian kèm nhận
-                  xét kỹ thuật.
+                  Gửi video Vovinam ở khung bên trái để AI nhận diện 10 đòn
+                  đánh phổ biến nhất theo mốc thời gian và đánh giá điểm mạnh,
+                  điểm yếu của cả Bản thân lẫn Đối thủ.
                 </p>
 
-                <div className="mt-6 w-full max-w-md rounded-xl border border-arena-border bg-arena-card/70 p-4 text-left">
-                  <p className="text-xs font-semibold text-cyan-300">
-                    Danh sách đòn đánh Taekwondo & Tua nhanh theo mốc thời gian
-                  </p>
-                  <p className="mt-1 text-xs text-slate-400">
-                    Nhấn vào bất kỳ đòn đánh nào (Dollyo Chagi, Yeop Chagi, Dwi Chagi, Naeryo Chagi...) để video phát ngay đúng khoảnh khắc ra đòn.
-                  </p>
+                <div className="mt-6 grid w-full max-w-lg grid-cols-1 gap-3 text-left sm:grid-cols-2">
+                  <div className="rounded-xl border border-arena-border bg-arena-card/70 p-4">
+                    <p className="text-xs font-semibold text-cyan-300">
+                      1. 10 Đòn Đánh Vovinam & Timeline
+                    </p>
+                    <p className="mt-1 text-xs text-slate-400">
+                      Đấm thẳng, Đấm múc, Đấm móc, Chém cạnh tay, Chỏ, Đá thẳng, Đá tạt, Đá cạnh, Đá lái, Đá vòng cầu / Kẹp cổ.
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-arena-border bg-arena-card/70 p-4">
+                    <p className="text-xs font-semibold text-emerald-300">
+                      2. Điểm Mạnh & Điểm Yếu 2 Bên
+                    </p>
+                    <p className="mt-1 text-xs text-slate-400">
+                      Phân tách rõ điểm mạnh và sơ hở của cả Bản thân và Đối thủ kèm mốc thời gian thực tế.
+                    </p>
+                  </div>
                 </div>
               </div>
             ) : (
               <div className="rounded-2xl border border-arena-border bg-arena-surface/90 p-5 shadow-2xl">
-                <div className="mb-5 flex items-center justify-between border-b border-arena-border pb-3">
-                  <div className="inline-flex items-center gap-2 rounded-xl bg-arena-crimson px-3.5 py-2 text-xs font-semibold text-white shadow-md shadow-red-600/20">
+                <div className="mb-5 flex flex-wrap gap-2 border-b border-arena-border pb-3">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('techniques')}
+                    className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                      activeTab === 'techniques'
+                        ? 'bg-arena-crimson text-white shadow-md shadow-red-600/20'
+                        : 'bg-arena-card text-slate-300 hover:bg-slate-800 hover:text-white'
+                    }`}
+                  >
                     <ListChecks className="h-4 w-4" />
-                    <span>Đòn Đánh Taekwondo</span>
-                    <span className="rounded-full bg-black/25 px-1.5 py-0.5 text-[10px] text-white">
+                    <span>Đòn Đánh Vovinam</span>
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[10px] ${
+                        activeTab === 'techniques'
+                          ? 'bg-black/25 text-white'
+                          : 'bg-arena-bg text-slate-300'
+                      }`}
+                    >
                       {result.analysis.techniques.length}
                     </span>
-                  </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('strengths_weaknesses')}
+                    className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                      activeTab === 'strengths_weaknesses'
+                        ? 'bg-arena-crimson text-white shadow-md shadow-red-600/20'
+                        : 'bg-arena-card text-slate-300 hover:bg-slate-800 hover:text-white'
+                    }`}
+                  >
+                    <Scale className="h-4 w-4" />
+                    <span>Điểm Mạnh & Điểm Yếu</span>
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[10px] ${
+                        activeTab === 'strengths_weaknesses'
+                          ? 'bg-black/25 text-white'
+                          : 'bg-arena-bg text-slate-300'
+                      }`}
+                    >
+                      {result.analysis.fighters.length}
+                    </span>
+                  </button>
                 </div>
 
-                <TechniquesTab
-                  techniques={result.analysis.techniques}
-                  onSeekTo={handleSeekTo}
-                  currentTime={currentTime}
-                  selectedTechniqueId={selectedTechniqueId}
-                  hasVideo={Boolean(videoUrl)}
-                />
+                {activeTab === 'techniques' && (
+                  <TechniquesTab
+                    techniques={result.analysis.techniques}
+                    onSeekTo={handleSeekTo}
+                    currentTime={currentTime}
+                    selectedTechniqueId={selectedTechniqueId}
+                    hasVideo={Boolean(videoUrl)}
+                  />
+                )}
+
+                {activeTab === 'strengths_weaknesses' && (
+                  <StrengthsWeaknessesPanel fighters={result.analysis.fighters} />
+                )}
               </div>
             )}
           </div>

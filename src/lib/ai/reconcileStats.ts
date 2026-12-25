@@ -74,7 +74,7 @@ export function coerceRawAnalysisJson(raw: unknown): unknown {
     return 'Trung cấp';
   };
 
-  const mapMartialArt = (): 'Taekwondo' => 'Taekwondo';
+  const mapMartialArt = (): 'Vovinam' => 'Vovinam';
 
   if (obj.overview && typeof obj.overview === 'object') {
     const ov = obj.overview as Record<string, unknown>;
@@ -101,6 +101,18 @@ export function coerceRawAnalysisJson(raw: unknown): unknown {
     obj.fighters = obj.fighters.map((f, idx) => {
       const item = (f && typeof f === 'object' ? { ...f } : {}) as Record<string, unknown>;
       item.id = String(item.id || `fighter-${idx + 1}`);
+      const sideText = String(item.side || '').toLowerCase();
+      item.side =
+        sideText.includes('đối') || sideText.includes('opponent') || idx > 0
+          ? 'Đối thủ'
+          : 'Bản thân';
+      item.strengths = Array.isArray(item.strengths)
+        ? item.strengths.map((s) => String(s)).filter(Boolean)
+        : [];
+      item.weaknesses = Array.isArray(item.weaknesses)
+        ? item.weaknesses.map((w) => String(w)).filter(Boolean)
+        : [];
+      item.dominantHandOrLeg = String(item.dominantHandOrLeg || '');
       item.totalStrikes = Number(item.totalStrikes) || 0;
       item.landedStrikes = Number(item.landedStrikes) || 0;
       item.accuracyPercent = Number(item.accuracyPercent) || 0;
@@ -250,21 +262,37 @@ export function normalizeAnalysis(
         }));
 
   const fighters = (raw.fighters ?? []).slice(0, 2).map((f, idx) => {
+    const totalStrikes = f.totalStrikes ?? 0;
+    const landedStrikes = f.landedStrikes ?? 0;
     const acc =
-      f.totalStrikes > 0
-        ? Math.min(100, Math.round((f.landedStrikes / f.totalStrikes) * 100))
+      totalStrikes > 0
+        ? Math.min(100, Math.round((landedStrikes / totalStrikes) * 100))
         : Math.min(100, Math.max(0, Math.round(f.accuracyPercent || 0)));
+    const attrs = f.attributes ?? {
+      speed: 70,
+      power: 70,
+      defense: 70,
+      variety: 70,
+      footwork: 70,
+      ringControl: 70,
+    };
     return {
       ...f,
       id: f.id || `fighter-${idx + 1}`,
+      side: f.side ?? (idx === 0 ? ('Bản thân' as const) : ('Đối thủ' as const)),
+      strengths: f.strengths ?? [],
+      weaknesses: f.weaknesses ?? [],
+      totalStrikes,
+      landedStrikes,
+      dominantHandOrLeg: f.dominantHandOrLeg ?? '',
       accuracyPercent: acc,
       attributes: {
-        speed: clamp(f.attributes.speed, 0, 100, 70),
-        power: clamp(f.attributes.power, 0, 100, 70),
-        defense: clamp(f.attributes.defense, 0, 100, 70),
-        variety: clamp(f.attributes.variety, 0, 100, 70),
-        footwork: clamp(f.attributes.footwork, 0, 100, 70),
-        ringControl: clamp(f.attributes.ringControl, 0, 100, 70),
+        speed: clamp(attrs.speed ?? 70, 0, 100, 70),
+        power: clamp(attrs.power ?? 70, 0, 100, 70),
+        defense: clamp(attrs.defense ?? 70, 0, 100, 70),
+        variety: clamp(attrs.variety ?? 70, 0, 100, 70),
+        footwork: clamp(attrs.footwork ?? 70, 0, 100, 70),
+        ringControl: clamp(attrs.ringControl ?? 70, 0, 100, 70),
       },
     };
   });
@@ -298,12 +326,25 @@ export function analysisToMarkdown(analysis: MartialArtsAnalysis): string {
   lines.push(`## Tổng Quan`);
   lines.push(analysis.overview.summary);
   lines.push('');
-  lines.push(`## Hồ Sơ & Thống Kê Võ Sĩ`);
+  lines.push(`## Điểm Mạnh & Điểm Yếu (Bản Thân & Đối Thủ)`);
   for (const f of analysis.fighters) {
-    lines.push(`### ${f.name} (${f.stance})`);
-    lines.push(`- Đòn tung ra: ${f.totalStrikes} | Trúng đích: ${f.landedStrikes} (${f.accuracyPercent}%)`);
-    lines.push(`- Sở trường: ${f.dominantHandOrLeg}`);
-    lines.push(`- Nhận xét: ${f.styleSummary}`);
+    lines.push(`### ${f.side}: ${f.name} (${f.stance})`);
+    if (f.dominantHandOrLeg) {
+      lines.push(`- Sở trường: ${f.dominantHandOrLeg}`);
+    }
+    lines.push(`- Nhận xét chung: ${f.styleSummary}`);
+    if (f.strengths.length > 0) {
+      lines.push(`- **Điểm mạnh:**`);
+      for (const s of f.strengths) {
+        lines.push(`  + ${s}`);
+      }
+    }
+    if (f.weaknesses.length > 0) {
+      lines.push(`- **Điểm yếu:**`);
+      for (const w of f.weaknesses) {
+        lines.push(`  - ${w}`);
+      }
+    }
     lines.push('');
   }
 
